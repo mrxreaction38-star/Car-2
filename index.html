@@ -1,0 +1,81 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class CarAdventure {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+
+        int speed = 0;
+        int fuel = 100;
+        boolean running = true;
+
+        System.out.println("🚗 Car Adventure Game Started!");
+        System.out.println("--------------------------------");
+        System.out.println("Controls:");
+        System.out.println("1 = Accelerate");
+        System.out.println("2 = Brake");
+        System.out.println("3 = Refuel (Fuel +20)");
+        System.out.println("4 = Exit Game");
+        System.out.println("--------------------------------");
+
+        while (running) {
+            // Show current status
+            System.out.println("\nSpeed: " + speed + " km/h | Fuel: " + fuel + "%");
+
+            // Random obstacle chance
+            if (rand.nextInt(100) < 30) { // 30% chance
+                System.out.println("\n🚧 Obstacle Ahead!");
+                System.out.println("Choose Action:");
+                System.out.println("1 = Turn Left");
+                System.out.println("2 = Turn Right");
+                System.out.println("3 = Jump");
+
+                int move = sc.nextInt();
+                int safeMove = rand.nextInt(3) + 1;
+
+                if (move == safeMove) {
+                    System.out.println("✅ Safe Move! You avoided the obstacle.");
+                } else {
+                    System.out.println("💥 CRASH! Game Over.");
+                    break;
+                }
+            }
+
+            // Fuel consumption
+            fuel -= speed > 0 ? 2 : 1;
+            if (fuel <= 0) {
+                System.out.println("⛽ Fuel Finished! Car Stopped.");
+                break;
+            }
+
+            // Player command
+            System.out.print("\nEnter Command: ");
+            int command = sc.nextInt();
+
+            switch (command) {
+                case 1 -> { // Accelerate
+                    speed += 10;
+                    System.out.println("➡️ Speed Increased: " + speed);
+                }
+                case 2 -> { // Brake
+                    speed = Math.max(0, speed - 10);
+                    System.out.println("⏸️ Speed Reduced: " + speed);
+                }
+                case 3 -> { // Refuel
+                    fuel = Math.min(100, fuel + 20);
+                    System.out.println("⛽ Fuel Added. Current Fuel: " + fuel + "%");
+                }
+                case 4 -> {
+                    running = false;
+                    System.out.println("👋 Game Closed.");
+                }
+                default -> System.out.println("❌ Invalid Command!");
+            }
+        }
+
+        sc.close();
+        System.out.println("\n🎮 Thanks for Playing!");
+    }
+}
